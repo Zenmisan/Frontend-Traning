@@ -1,0 +1,266 @@
+/*
+  ========================================
+  CHAT APPLICATION - CSS STYLING FILE
+  ========================================
+  This file controls the appearance (colors, layout, sizing) of the chat.
+  CSS = Cascading Style Sheets - it's how we make things look nice!
+  
+  QUICK COLOR REFERENCE:
+  #0084ff = Blue (user messages, header, button)
+  #e4e6eb = Light gray (bot messages)
+  #f0f2f5 = Very light gray (background)
+  #ffffff = White
+  
+  TO CUSTOMIZE:
+  - Change colors by finding the hex codes (#0084ff) and replacing them
+  - Adjust sizes by changing pixel values (px)
+  - Modify spacing by changing padding/margin values
+  ======================================== 
+*/
+
+/* ========== RESET STYLES ========== */
+/* This resets all default browser styles for a clean slate */
+* { 
+    box-sizing: border-box;  /* Makes sizing calculations easier */
+    margin: 0;               /* Remove default spacing */
+    padding: 0;              /* Remove default spacing */
+}
+
+/* ========== BODY STYLES ========== */
+/* This styles the entire page background */
+body { 
+    /* Font used for all text (can change to Arial, Helvetica, etc.) */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    
+    /* Background color of the entire page - EDIT THIS to change page color */
+    background-color: #f0f2f5;  /* Light gray - change to #ffffff for white */
+    
+    /* These make the chat container centered on the page */
+    display: flex; 
+    justify-content: center;  /* Center horizontally */
+    align-items: center;      /* Center vertically */
+    
+    /* Make the page take up full height of the browser window */
+    height: 100vh;            /* vh = viewport height, 100 = 100% */
+}
+
+/* ========== CHAT CONTAINER STYLES ========== */
+/* This is the main box that contains everything */
+.chat-container { 
+    width: 100%;              /* Use full width available */
+    max-width: 400px;         /* But don't make it wider than 400px - EDIT THIS to make it wider or narrower */
+    height: 600px;            /* Height of chat window - EDIT THIS to make it taller or shorter */
+    background: white;        /* White background for the chat box */
+    
+    /* Use flexbox for layout (modern way to arrange elements) */
+    display: flex;
+    flex-direction: column;   /* Stack elements vertically (header, history, form) */
+    
+    /* Add a shadow for depth/3D effect */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    
+    /* Rounded corners on the box */
+    border-radius: 12px;      /* 12px = medium rounded corners */
+    
+    /* Hide anything that overflows the container */
+    overflow: hidden;
+}
+
+/* ========== CHAT HEADER STYLES ========== */
+/* This is the top bar that shows the bot name */
+.chat-header {
+    /* Blue background - EDIT THIS to change header color */
+    background-color: #0084ff;
+    
+    /* White text */
+    color: white;
+    
+    /* Spacing inside the header */
+    padding: 15px;
+    
+    /* Center the text */
+    text-align: center;
+}
+
+/* ========== CHAT HISTORY STYLES ========== */
+/* This is the area where messages appear */
+.chat-history { 
+    /* flex: 1 makes this take up all available space */
+    flex: 1;
+    
+    /* Spacing inside the message area */
+    padding: 15px;
+    
+    /* Allow scrolling if there are many messages */
+    overflow-y: auto;         /* "y" means vertical scrolling only */
+    
+    /* Use flexbox to arrange messages vertically */
+    display: flex;
+    flex-direction: column;
+    
+    /* Add space between each message bubble */
+    gap: 12px;                /* 12px gap between messages - EDIT THIS to make more or less space */
+    
+    /* White background for messages area */
+    background-color: #ffffff;
+}
+
+/* ========== MESSAGE BUBBLE STYLES ========== */
+/* This styles the message bubbles (boxes containing text) */
+.message { 
+    /* Don't make bubbles too wide */
+    max-width: 75%;           /* Bubbles take up max 75% of width - EDIT THIS to make wider/narrower */
+    
+    /* Padding = space inside the bubble around the text */
+    padding: 10px 14px;       /* EDIT THIS to make bubbles bigger/smaller */
+    
+    /* Text size - EDIT THIS to make text larger or smaller */
+    font-size: 14.5px;
+    
+    /* Use flexbox to arrange content inside bubble */
+    display: flex;
+    flex-direction: column;
+    
+    /* Positioning for absolute positioning of child elements */
+    position: relative;
+    
+    /* Allow text to wrap to multiple lines */
+    word-wrap: break-word;
+}
+
+/* ========== USER MESSAGE STYLES ========== */
+/* This styles messages sent by the user (right side, blue) */
+.user-message { 
+    /* Position on the right side */
+    align-self: flex-end;
+    
+    /* Blue background - EDIT THIS color code to change user message color */
+    background-color: #0084ff;
+    
+    /* White text */
+    color: white;
+    
+    /* Rounded corners - creates the chat bubble shape */
+    border-radius: 18px 18px 2px 18px;
+    /* Corners: top-left, top-right, bottom-right, bottom-left */
+    /* 18px = rounded, 2px = sharp corner (bottom-right) */
+}
+
+/* ========== BOT MESSAGE STYLES ========== */
+/* This styles messages from the bot (left side, gray) */
+.bot-message { 
+    /* Position on the left side */
+    align-self: flex-start;
+    
+    /* Light gray background - EDIT THIS color code to change bot message color */
+    background-color: #e4e6eb;
+    
+    /* Dark text color */
+    color: #050505;
+    
+    /* Rounded corners - creates the chat bubble shape */
+    border-radius: 18px 18px 18px 2px;
+    /* Corners: top-left, top-right, bottom-right, bottom-left */
+    /* 18px = rounded, 2px = sharp corner (bottom-left) */
+}
+
+/* ========== TIMESTAMP STYLES ========== */
+/* This styles the time shown under each message */
+.timestamp {
+    /* Very small text size */
+    font-size: 10px;
+    
+    /* Add space above the timestamp */
+    margin-top: 4px;
+    
+    /* Make the time semi-transparent (looks faded) */
+    opacity: 0.7;             /* 0 = invisible, 1 = fully visible */
+    
+    /* Align timestamp to the right */
+    align-self: flex-end;
+}
+
+/* ========== TYPING INDICATOR ANIMATION ========== */
+/* This creates the animated dots that show when the bot is "typing" */
+
+/* Style each dot in the typing indicator */
+#typing-indicator span {
+    /* Apply blinking animation to each dot */
+    animation: blink 1.4s infinite both;
+    
+    /* Size of the dots */
+    font-size: 18px;
+}
+
+/* Stagger the animation so dots don't all blink at once */
+#typing-indicator span:nth-child(2) { 
+    animation-delay: 0.2s;    /* Second dot starts blinking 0.2 seconds later */
+}
+
+#typing-indicator span:nth-child(3) { 
+    animation-delay: 0.4s;    /* Third dot starts blinking 0.4 seconds later */
+}
+
+/* Define the blink animation */
+@keyframes blink {
+    0% { opacity: 0.2; }      /* Start dim */
+    20% { opacity: 1; }       /* Become bright */
+    100% { opacity: 0.2; }    /* Become dim again */
+}
+
+/* ========== FORM STYLES ========== */
+/* This is the input area at the bottom where users type */
+.chat-form { 
+    /* Use flexbox to arrange input and button side by side */
+    display: flex;
+    
+    /* Spacing inside the form */
+    padding: 15px;
+    
+    /* White background */
+    background: #fff;
+    
+    /* Line above the form to separate it from messages */
+    border-top: 1px solid #eee;
+}
+
+/* ========== TEXT INPUT STYLES ========== */
+/* This is the text box where users type messages */
+#message-input { 
+    /* Take up most of the space */
+    flex: 1;
+    
+    /* Spacing inside the input box */
+    padding: 10px 15px;
+    
+    /* Border around input */
+    border: 1px solid #ddd;
+    
+    /* Rounded corners */
+    border-radius: 25px;      /* 25px makes it pill-shaped - EDIT THIS for different shapes */
+    
+    /* Remove the default blue outline when focused */
+    outline: none;
+}
+
+/* ========== SEND BUTTON STYLES ========== */
+/* This is the Send button */
+#send-btn { 
+    /* Spacing between input and button */
+    margin-left: 10px;        /* EDIT THIS to change space between input and button */
+    
+    /* No background (transparent) */
+    background: none;
+    
+    /* No border */
+    border: none;
+    
+    /* Blue text - EDIT THIS color code to change button color */
+    color: #0084ff;
+    
+    /* Make text bold */
+    font-weight: bold;
+    
+    /* Change cursor to hand pointer on hover */
+    cursor: pointer;
+}

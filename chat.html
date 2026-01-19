@@ -1,0 +1,62 @@
+<!-- 
+  ========================================
+  CHAT APPLICATION - HTML FILE
+  ========================================
+  This file creates the structure (layout) of a chat interface.
+  Think of HTML as the "skeleton" - it defines what elements appear on the page.
+  
+  EDITING TIPS:
+  - Change the <title> to update the browser tab name
+  - Change "ECX Support Bot" to customize the bot name
+  - Modify the input placeholder text to change the hint users see
+  - Change "Send" button text to something else like "Submit" or "Post"
+  ======================================== 
+-->
+
+<!DOCTYPE html>
+<!-- Tells the browser this is an HTML5 document -->
+<html lang="en">
+<head>
+    <!-- Meta tags provide info about the page -->
+    <meta charset="UTF-8">
+    <!-- Allows special characters to display correctly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the page responsive (works on mobile & desktop) -->
+    <title>ECX 6.0 Chat Interface</title>
+    <!-- This is the page title (shows in browser tab) - EDIT THIS to change the tab name -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Links to the CSS file that styles the page (colors, layout, etc.) -->
+</head>
+<body>
+    <!-- Everything visible on the page goes inside the body tag -->
+
+    <!-- Main chat container - the wrapper for everything -->
+    <div class="chat-container">
+        
+        <!-- Header section (top of chat) -->
+        <header class="chat-header">
+            <h3>ECX Support Bot</h3>
+            <!-- EDIT THIS text to change the bot's name that appears at the top -->
+        </header>
+
+        <!-- Chat history area - where messages appear -->
+        <!-- New messages get added here automatically by JavaScript -->
+        <div id="chat-history" class="chat-history">
+            <!-- Messages will appear here -->
+        </div>
+
+        <!-- Input form - where users type and send messages -->
+        <form id="chat-form" class="chat-form">
+            <!-- Text input field for typing messages -->
+            <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+            <!-- EDIT "Type a message..." to customize the hint text shown in the input box -->
+            <!-- Send button -->
+            <button type="submit" id="send-btn">Send</button>
+            <!-- EDIT "Send" to change the button text -->
+        </form>
+    </div>
+
+    <!-- Link to the JavaScript file that adds interactivity -->
+    <script src="script.js"></script>
+</body>
+</html>
